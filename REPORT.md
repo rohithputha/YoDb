@@ -113,7 +113,7 @@ index, the AGE graph), a deterministic sampler, a resumable loader and the catal
 resumable runs), the scorer with bootstrap intervals and the experiment runner. The planner
 (`planner/`) and the two baselines (`baselines/`) share one OpenAI-compatible generator (streaming,
 retried) so every system sees the same model under the same settings (4.4k lines for the data layer,
-benchmark, planner and baselines together). 750 unit tests (15.6k lines) run without a
+benchmark, planner and baselines together). 751 unit tests (15.6k lines) run without a
 database; an end-to-end suite of 30 cases runs against PostgreSQL 16 + AGE 1.5 + pgvector in a
 container (Docker locally, Apptainer on the node) and passed on the node before the data was loaded.
 `scripts/run_all.sh` takes a clone to the result tables in one command.
@@ -280,7 +280,7 @@ schema index); no GPU was used for the evaluation (the model is remote). Wall ti
 
 ## 5. Error analysis
 
-The planner's 12 non-stress misses on the held-out split fall into four kinds.
+A non-stress question is a failure when the planner's answer F1 is 0 (a rejected plan, a refusal, or no overlap): 11 of 173, plus 10 partial answers (0 < F1 < 1). The 11 fall into four kinds: 7 scope, 2 semantics (D08), 1 wrong relationship (D04), 1 malformed plan (I03).
 
 *A shape the IR cannot express (7).* On I03, I04 and I07 the model's first plan traverses twice from
 `review` — `review_of_business` (marked optional) and `user_wrote_review` — because the question

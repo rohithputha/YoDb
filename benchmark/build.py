@@ -7,7 +7,7 @@ For every template: draw its slot values from parameter pools read from the data
 cities with the most businesses, the most common categories, prolific users, popular
 businesses, fixed thresholds and phrases), fill the question text and the gold plan, run
 the oracle SQL for the gold answer set and evidence IDs, and assign the question to the
-``tune`` or ``held_out`` split (40 / 200, by hash).  Everything is a function of the seed
+``tune`` or ``held_out`` split (34 / 206 at the default seed, by hash of the question id).  Everything is a function of the seed
 and the database content.
 
 One line per question::
